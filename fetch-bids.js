@@ -3,9 +3,9 @@
  * EZ Stitch Digitizing — Daily USA Embroidery & Uniform Bid Fetcher
  *
  * Runs cleanly on Node 20+ with zero external npm dependencies.
- * - Stays under 5 SAM.gov API calls/day on basic keys (10/day cap).
+ * - Uses 7 SAM.gov search calls/day (safely under the 10/day public key cap).
  * - Set SAM_FETCH_DESCRIPTIONS=true once your UEI 1,000/day quota is approved.
- * - Set GEMINI_API_KEY (free Google AI Studio key) to auto-summarize new bids.
+ * - Set GEMINI_API_KEY (free Google AI Studio key) to filter noise & summarize new bids.
  */
 
 'use strict';
@@ -23,8 +23,8 @@ const SAM_API_KEY = process.env.SAM_API_KEY || '';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const FETCH_DESCRIPTIONS = String(process.env.SAM_FETCH_DESCRIPTIONS || 'false').toLowerCase() === 'true';
-const MAX_DESC_FETCHES = Number(process.env.MAX_DESC_FETCHES || 25);
-const MAX_GEMINI_NEW = Number(process.env.MAX_GEMINI_NEW || 20);
+const MAX_DESC_FETCHES = Number(process.env.MAX_DESC_FETCHES || 2);
+const MAX_GEMINI_NEW = Number(process.env.MAX_GEMINI_NEW || 25);
 
 const US_STATE_CODES = new Set([
 	'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA',
@@ -33,8 +33,13 @@ const US_STATE_CODES = new Set([
 	'VA','WA','WV','WI','WY','DC'
 ]);
 
-const INCLUDE_REGEX = /\b(embroider\w*|uniforms?|patches|patch|insignia|monogram\w*|polo shirts?|polos|baseball caps?|caps|hats|jackets|apparel|screen print\w*|badges|crests|name tapes?|scrubs|coveralls|workwear)\b/i;
-const EXCLUDE_REGEX = /\b(software|cybersecurity|uniform resource|it support|janitorial|custodial|hvac|elevator|roofing|asphalt|concrete|medical device|laboratory|ammunition|aircraft engine)\b/i;
+// Must match wearable apparel, uniforms, embroidery, patches, hats, or decorated textiles
+const INCLUDE_REGEX = /\b(embroider\w*|uniforms?|patches|patch|insignia|monogram\w*|polo shirts?|polos|baseball caps?|caps|hats|jackets|parkas|coats|vests|apparel|clothing|garments?|shirts?|t-shirts?|hoodies?|fleece|sweatshirts?|screen print\w*|badges|crests|name tapes?|scrubs|coveralls|workwear|jerseys?|beanies?|visors?|outerwear|trousers|dress shirts?)\b/i;
+
+// Exclude common federal false positives matching "uniform" or NAICS 314999/315210
+const EXCLUDE_REGEX = /\b(uniform formulary|formulary|pharmacy|conveyors?|uniform rental|launder\w*|laundry|dry clean\w*|extinguisher|parachute|smoke block|curtain|bracket assembly|burial flags?|software|cybersecurity|uniform resource|it support|janitorial|custodial|hvac|elevator|roofing|asphalt|concrete|medical device|laboratory|ammunition|aircraft engine|kneepads? only|ropes?|cord,elastic)\b/i;
+
+let geminiErrorLogged = false;
 
 function readJsonSafe(filePath, fallback) {
 	try {
@@ -74,20 +79,28 @@ function inferCategory(text) {
 	const t = String(text || '').toLowerCase();
 	if (/\b(patch|patches|insignia|badge|crest|name tape)\b/.test(t)) return 'Patches';
 	if (/\b(cap|caps|hat|hats|beanie|visor|headwear)\b/.test(t)) return 'Caps & Hats';
-	if (/\b(polo|merch|event|tote|promotional|corporate|hoodie|fleece)\b/.test(t)) return 'Corporate Apparel';
+	if (/\b(polo|merch|event|tote|promotional|corporate|hoodie|fleece|t-shirt|tee|screen print)\b/.test(t)) return 'Corporate Apparel';
 	return 'Uniforms';
+}
+
+function extractTextField(val) {
+	if (!val) return '';
+	if (typeof val === 'string') return val.trim();
+	if (typeof val === 'object') {
+		return String(val.name || val.code || val.city || val.state || '').trim();
+	}
+	return String(val).trim();
 }
 
 function extractStateAndCity(opp) {
 	const pop = opp.placeOfPerformance || {};
-	const popState = (pop.state && (pop.state.code || pop.state.name)) || '';
-	const popCity = (pop.city && (pop.city.name || pop.city)) || '';
 	const off = opp.officeAddress || {};
-	const offState = off.state || '';
-	const offCity = off.city || '';
 
-	const state = String(popState || offState || '').trim().toUpperCase().slice(0, 2);
-	const city = String(popCity || offCity || '').trim();
+	const rawState = extractTextField(pop.state && (pop.state.code || pop.state)) || extractTextField(off.state);
+	const rawCity = extractTextField(pop.city) || extractTextField(off.city);
+
+	const state = rawState.toUpperCase().slice(0, 2);
+	const city = rawCity === '[object Object]' ? '' : rawCity;
 	return { state, city };
 }
 
@@ -128,18 +141,18 @@ async function enrichWithGemini(bid, descriptionText) {
 	const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
 	const prompt = [
-		'You triage US government solicitations for commercial embroidery shops.',
+		'You filter US procurement opportunities for commercial embroidery and custom apparel shops.',
 		'Return strict JSON with keys:',
-		'- relevant (boolean): true only if this involves embroidered apparel, uniforms, hats, patches, insignia, or decorated garments.',
+		'- relevant (boolean): true ONLY if this is for buying/making/decorating uniforms, shirts, polos, jackets, hats/caps, patches, insignia, scrubs, or promotional apparel. Return false for uniform rentals/laundry, pharmacy formularies, conveyors, hardware brackets, flags, or pure raw fabric rolls.',
 		'- category (string): one of "Uniforms", "Caps & Hats", "Patches", "Corporate Apparel".',
-		'- smallShopFriendly (boolean): true if manageable by a small/mid US embroidery shop (not massive multi-million factory-only defense manufacturing).',
-		'- summary (string): 2 concise plain-English sentences describing garments, decoration/embroidery needs, and requirements.',
-		'- suggestedQty (number or null): estimated total piece count if stated in text, else null.',
+		'- smallShopFriendly (boolean): true if manageable by a small/mid US embroidery or apparel shop.',
+		'- summary (string): 2 concise plain-English sentences describing the apparel/embroidery opportunity and agency.',
+		'- suggestedQty (number or null): estimated total piece count if explicitly stated, else null.',
 		'',
 		`Title: ${bid.title}`,
 		`Agency: ${bid.agency}`,
 		`Set-Aside: ${bid.setAside}`,
-		`Description: ${descriptionText || 'Not provided (use title/metadata only, do not invent quantities).'}`
+		`Description: ${descriptionText || 'Not provided (use title/agency only).'}`
 	].join('\n');
 
 	try {
@@ -149,17 +162,28 @@ async function enrichWithGemini(bid, descriptionText) {
 			body: JSON.stringify({
 				contents: [{ parts: [{ text: prompt }] }],
 				generationConfig: {
-					temperature: 0.2,
+					temperature: 0.1,
 					responseMimeType: 'application/json'
 				}
 			})
 		});
-		if (!res.ok) return null;
+		if (!res.ok) {
+			if (!geminiErrorLogged) {
+				const errBody = await res.text();
+				console.warn(`Gemini API error (${GEMINI_MODEL}) HTTP ${res.status}: ${errBody.slice(0, 220)}`);
+				geminiErrorLogged = true;
+			}
+			return null;
+		}
 		const json = await res.json();
 		const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
 		if (!text) return null;
 		return JSON.parse(text);
-	} catch {
+	} catch (err) {
+		if (!geminiErrorLogged) {
+			console.warn(`Gemini request/parse error: ${err.message}`);
+			geminiErrorLogged = true;
+		}
 		return null;
 	}
 }
@@ -186,12 +210,15 @@ async function main() {
 			limit: 1000
 		};
 
-		// 4 API calls total — stays safely under the 10/day basic SAM.gov limit
+		// 7 targeted calls/day — stays safely under the 10/day public key cap
 		const queries = [
 			{ ...common, title: 'embroidery' },
 			{ ...common, title: 'uniform' },
+			{ ...common, title: 'apparel' },
 			{ ...common, ncode: '314999' },
-			{ ...common, ncode: '315210' }
+			{ ...common, ncode: '315210' },
+			{ ...common, ncode: '315990' },
+			{ ...common, ncode: '323113' }
 		];
 
 		for (const q of queries) {
@@ -205,16 +232,22 @@ async function main() {
 		}
 	}
 
-	// Deduplicate raw SAM records by noticeId
+	// Deduplicate raw SAM records by noticeId AND solicitationNumber
 	const rawByNotice = new Map();
+	const seenSol = new Set();
 	for (const opp of samRecords) {
-		if (opp && opp.noticeId && !rawByNotice.has(opp.noticeId)) {
+		if (!opp || !opp.noticeId) continue;
+		const solKey = String(opp.solicitationNumber || '').trim().toUpperCase();
+		if (solKey && seenSol.has(solKey)) continue;
+		if (!rawByNotice.has(opp.noticeId)) {
 			rawByNotice.set(opp.noticeId, opp);
+			if (solKey) seenSol.add(solKey);
 		}
 	}
 
 	let descFetched = 0;
 	let geminiCalls = 0;
+	let geminiApplied = 0;
 	const normalizedSam = [];
 
 	for (const opp of rawByNotice.values()) {
@@ -224,15 +257,15 @@ async function main() {
 		if (!title || !isFutureOrToday(deadline)) continue;
 
 		const { state, city } = extractStateAndCity(opp);
-		if (!US_STATE_CODES.has(state)) continue; // USA-only filter
+		if (!US_STATE_CODES.has(state)) continue;
 
-		const combinedMeta = `${title} ${opp.naicsCode || ''} ${opp.classificationCode || ''}`;
-		if (EXCLUDE_REGEX.test(combinedMeta) && !/embroider/i.test(title)) continue;
-		if (!INCLUDE_REGEX.test(combinedMeta) && String(opp.naicsCode || '') !== '314999') continue;
+		// Require title relevance (don't let unrelated DLA hardware under NAICS 314999 slip through)
+		if (EXCLUDE_REGEX.test(title) && !/embroider/i.test(title)) continue;
+		if (!INCLUDE_REGEX.test(title)) continue;
 
-		// Reuse existing enriched record if already processed previously
+		// Reuse previously Gemini-enriched record only if it already has an AI summary & clean city
 		const prev = existingMap.get(id);
-		if (prev && prev.aiSummary) {
+		if (prev && prev.aiEnriched && prev.city !== '[object Object]') {
 			normalizedSam.push({ ...prev, deadline });
 			continue;
 		}
@@ -258,7 +291,8 @@ async function main() {
 			smallShopFriendly: /small business|sdvosb|hubzone|wosb|8\(a\)/i.test(setAside),
 			suggestedQty: null,
 			suggestedItems: [],
-			aiSummary: `${title}. Published by ${agency} (${city ? city + ', ' : ''}${state}).`,
+			aiSummary: `${title}. Published by ${agency}${city ? ` (${city}, ${state})` : ` (${state})`}.`,
+			aiEnriched: false,
 			officialUrl: opp.uiLink || `https://sam.gov/opp/${opp.noticeId}/view`,
 			source: 'SAM.gov'
 		};
@@ -276,7 +310,11 @@ async function main() {
 				if (ai.relevant === false) continue;
 				if (ai.category) baseBid.category = ai.category;
 				if (typeof ai.smallShopFriendly === 'boolean') baseBid.smallShopFriendly = ai.smallShopFriendly;
-				if (ai.summary) baseBid.aiSummary = ai.summary;
+				if (ai.summary) {
+					baseBid.aiSummary = ai.summary;
+					baseBid.aiEnriched = true;
+					geminiApplied++;
+				}
 				if (typeof ai.suggestedQty === 'number' && ai.suggestedQty > 0) baseBid.suggestedQty = ai.suggestedQty;
 			}
 		}
@@ -284,11 +322,11 @@ async function main() {
 		normalizedSam.push(baseBid);
 	}
 
-	// Optionally enrich new open-data state bids with Gemini too (shares MAX_GEMINI_NEW cap)
+	// Enrich new open-data state bids with Gemini too (shares MAX_GEMINI_NEW cap)
 	const enrichedOpenState = [];
 	for (const sb of openStateBids) {
 		const prev = existingMap.get(sb.id);
-		if (prev && prev.aiSummary && prev.source === sb.source) {
+		if (prev && prev.aiEnriched && prev.source === sb.source) {
 			enrichedOpenState.push({ ...prev, deadline: sb.deadline });
 			continue;
 		}
@@ -299,14 +337,17 @@ async function main() {
 				if (ai.relevant === false) continue;
 				if (ai.category) sb.category = ai.category;
 				if (typeof ai.smallShopFriendly === 'boolean') sb.smallShopFriendly = ai.smallShopFriendly;
-				if (ai.summary) sb.aiSummary = ai.summary;
+				if (ai.summary) {
+					sb.aiSummary = ai.summary;
+					sb.aiEnriched = true;
+					geminiApplied++;
+				}
 				if (typeof ai.suggestedQty === 'number' && ai.suggestedQty > 0) sb.suggestedQty = ai.suggestedQty;
 			}
 		}
 		enrichedOpenState.push(sb);
 	}
 
-	// Merge existing (when SAM_API_KEY not configured yet) + SAM.gov + live open-data state bids + state email alerts + manual bids
 	const baseExisting = SAM_API_KEY ? [] : existingBids;
 	const mergedMap = new Map();
 	for (const b of [...baseExisting, ...normalizedSam, ...enrichedOpenState, ...stateAlertBids, ...manualBids]) {
@@ -322,7 +363,7 @@ async function main() {
 	);
 
 	fs.writeFileSync(OUTPUT_FILE, JSON.stringify(finalList, null, 2) + '\n', 'utf8');
-	console.log(`Wrote ${finalList.length} active US bids to bids.json (desc fetched: ${descFetched}, Gemini calls: ${geminiCalls}).`);
+	console.log(`Wrote ${finalList.length} active US bids to bids.json (desc fetched: ${descFetched}, Gemini calls: ${geminiCalls}, Gemini applied: ${geminiApplied}).`);
 }
 
 main().catch((err) => {
