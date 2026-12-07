@@ -350,11 +350,17 @@ async function main() {
 
 	const baseExisting = SAM_API_KEY ? [] : existingBids;
 	const mergedMap = new Map();
+	const seenFinalSol = new Set();
 	for (const b of [...baseExisting, ...normalizedSam, ...enrichedOpenState, ...stateAlertBids, ...manualBids]) {
 		if (!b || !b.id || !b.title) continue;
 		const st = String(b.state || '').toUpperCase();
 		if (st && !US_STATE_CODES.has(st)) continue;
 		if (!isFutureOrToday(b.deadline)) continue;
+		const solKey = String(b.solicitationNumber || '').trim().toUpperCase();
+		if (solKey && solKey !== 'N/A' && solKey !== 'RAMP-OPEN' && seenFinalSol.has(solKey) && !mergedMap.has(b.id)) {
+			continue;
+		}
+		if (solKey && solKey !== 'N/A' && solKey !== 'RAMP-OPEN') seenFinalSol.add(solKey);
 		mergedMap.set(b.id, b);
 	}
 
