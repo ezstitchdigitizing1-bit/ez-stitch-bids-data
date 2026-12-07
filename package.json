@@ -1,0 +1,15 @@
+{
+  "name": "ez-stitch-bid-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency daily US embroidery & uniform bid fetcher (SAM.gov + US open-data state/city portals + Gemini enrichment + USAspending award outreach).",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "fetch:bids": "node fetch-bids.js",
+    "fetch:state": "node fetch-state-bids.js",
+    "fetch:awards": "node fetch-awards.js",
+    "test:keys": "node test-keys.js"
+  }
+}

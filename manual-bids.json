@@ -1,0 +1,23 @@
+[
+  {
+    "id": "manual-tx-esbd-2026",
+    "title": "Custom Embroidered Uniform Polos, Duty Caps & Rank Patches — Municipal Parks & Patrol",
+    "solicitationNumber": "TX-ESBD-2026-4419",
+    "agency": "Texas Parks & Wildlife Dept.",
+    "state": "TX",
+    "city": "Austin",
+    "postedDate": "2026-11-28",
+    "deadline": "2026-12-30",
+    "category": "Uniforms",
+    "setAside": "Small Business",
+    "smallShopFriendly": true,
+    "suggestedQty": 180,
+    "suggestedItems": [
+      { "name": "Performance Polo — Left Chest Seal", "qty": 120, "blankCost": 16.5, "stitches": 8500, "locations": 1, "setupFee": 15 },
+      { "name": "Structured Twill Cap — Front Crest", "qty": 60, "blankCost": 8.5, "stitches": 6500, "locations": 1, "setupFee": 15 }
+    ],
+    "aiSummary": "Supply and embroider 120 moisture-wicking polos (4-color left chest agency seal) and 60 structured caps. Production proof required prior to full run.",
+    "officialUrl": "https://www.txsmartbuy.com/esbd",
+    "source": "Texas ESBD"
+  }
+]
