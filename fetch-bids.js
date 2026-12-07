@@ -113,7 +113,9 @@ async function querySam(params) {
 	const res = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
 	if (!res.ok) {
 		const body = await res.text();
-		throw new Error(`SAM.gov HTTP ${res.status}: ${body.slice(0, 200)}`);
+		const err = new Error(`SAM.gov HTTP ${res.status}: ${body.slice(0, 200)}`);
+		err.status = res.status;
+		throw err;
 	}
 	const data = await res.json();
 	return Array.isArray(data.opportunitiesData) ? data.opportunitiesData : [];
@@ -197,6 +199,7 @@ async function main() {
 	const openStateBids = await fetchOpenStateBids();
 	const samRecords = [];
 	let samCallSucceeded = false;
+	let samAuthError = '';
 
 	if (!SAM_API_KEY) {
 		console.log('SAM_API_KEY is not set. Skipping live SAM.gov fetch and merging manual/state files only.');
@@ -226,6 +229,11 @@ async function main() {
 				console.log(`SAM.gov query (${q.title || 'naics:' + q.ncode}) returned ${rows.length} rows.`);
 				samRecords.push(...rows);
 			} catch (err) {
+				if (err.status === 401 || err.status === 403) {
+					samAuthError = err.message;
+					console.error(`SAM.gov authentication error (${err.status}) — stopping SAM queries.`);
+					break;
+				}
 				console.warn(`SAM.gov query failed (${q.title || q.ncode}): ${err.message}`);
 			}
 		}
@@ -370,6 +378,11 @@ async function main() {
 
 	fs.writeFileSync(OUTPUT_FILE, JSON.stringify(finalList, null, 2) + '\n', 'utf8');
 	console.log(`Wrote ${finalList.length} active US bids to bids.json (desc fetched: ${descFetched}, Gemini calls: ${geminiCalls}, Gemini applied: ${geminiApplied}).`);
+
+	if (samAuthError) {
+		console.error('ACTION REQUIRED: SAM_API_KEY returned 401/403 (expired or invalid). Regenerate your key on SAM.gov -> Account Details and update GitHub Secret SAM_API_KEY.');
+		process.exit(1);
+	}
 }
 
 main().catch((err) => {
