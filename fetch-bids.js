@@ -21,7 +21,7 @@ const ALERTS_FILE = path.join(ROOT_DIR, 'state-alerts.json');
 
 const SAM_API_KEY = process.env.SAM_API_KEY || '';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const FETCH_DESCRIPTIONS = String(process.env.SAM_FETCH_DESCRIPTIONS || 'false').toLowerCase() === 'true';
 const MAX_DESC_FETCHES = Number(process.env.MAX_DESC_FETCHES || 2);
 const MAX_GEMINI_NEW = Number(process.env.MAX_GEMINI_NEW || 25);
@@ -196,6 +196,7 @@ async function main() {
 	const stateAlertBids = readJsonSafe(ALERTS_FILE, []);
 	const openStateBids = await fetchOpenStateBids();
 	const samRecords = [];
+	let samCallSucceeded = false;
 
 	if (!SAM_API_KEY) {
 		console.log('SAM_API_KEY is not set. Skipping live SAM.gov fetch and merging manual/state files only.');
@@ -207,23 +208,21 @@ async function main() {
 			postedFrom: formatSamDate(fromDate),
 			postedTo: formatSamDate(today),
 			ptype: 'o,k,p,r',
-			limit: 1000
+			limit: 500
 		};
 
-		// 7 targeted calls/day — stays safely under the 10/day public key cap
+		// 4 fast, high-signal calls/day — avoids slow NAICS timeouts and leaves room for re-runs under 10/day cap
 		const queries = [
-			{ ...common, title: 'embroidery' },
 			{ ...common, title: 'uniform' },
 			{ ...common, title: 'apparel' },
-			{ ...common, ncode: '314999' },
-			{ ...common, ncode: '315210' },
-			{ ...common, ncode: '315990' },
-			{ ...common, ncode: '323113' }
+			{ ...common, title: 'embroidery' },
+			{ ...common, title: 'patches' }
 		];
 
 		for (const q of queries) {
 			try {
 				const rows = await querySam(q);
+				samCallSucceeded = true;
 				console.log(`SAM.gov query (${q.title || 'naics:' + q.ncode}) returned ${rows.length} rows.`);
 				samRecords.push(...rows);
 			} catch (err) {
@@ -348,7 +347,8 @@ async function main() {
 		enrichedOpenState.push(sb);
 	}
 
-	const baseExisting = SAM_API_KEY ? [] : existingBids;
+	// Preserve existing active records if SAM_API_KEY is unset OR if SAM.gov temporarily throttled/errored
+	const baseExisting = (!SAM_API_KEY || !samCallSucceeded) ? existingBids : [];
 	const mergedMap = new Map();
 	const seenFinalSol = new Set();
 	for (const b of [...baseExisting, ...normalizedSam, ...enrichedOpenState, ...stateAlertBids, ...manualBids]) {
