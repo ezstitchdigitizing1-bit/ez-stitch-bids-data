@@ -70,9 +70,10 @@
     "smallShopFriendly": true,
     "suggestedQty": null,
     "suggestedItems": [],
-    "aiSummary": "Athletic Equipment Uniforms and Related Services. Active State of Delaware bid (SRS27002-ATHSUPPLY).",
+    "aiSummary": "The State of Delaware is seeking athletic equipment uniforms and related services. This contracting opportunity is open for suppliers providing custom athletic apparel.",
     "officialUrl": "https://mmp.delaware.gov/Bids/Details/9397",
-    "source": "Delaware Bids"
+    "source": "Delaware Bids",
+    "aiEnriched": true
   },
   {
     "id": "sam-de0080c9661a47758efd4718b524d391",
@@ -104,12 +105,13 @@
     "deadline": "2026-12-31",
     "category": "Uniforms",
     "setAside": "Open",
-    "smallShopFriendly": true,
+    "smallShopFriendly": false,
     "suggestedQty": null,
     "suggestedItems": [],
-    "aiSummary": "Request for Proposals for LAWA Employee Uniform Program Management Services (Personal Services). Open solicitation via Los Angeles RAMP (Airports, Los Angeles World).",
+    "aiSummary": "Los Angeles World Airports is requesting proposals for employee uniform program management services. This contract oversees the procurement, distribution, and management of apparel for airport staff.",
     "officialUrl": "https://www.rampla.org/s/opportunity-details?id=006Ql00000p6SNdIAM",
-    "source": "LA RAMP (CA)"
+    "source": "LA RAMP (CA)",
+    "aiEnriched": true
   },
   {
     "id": "ca-ramp-233364",
@@ -125,8 +127,9 @@
     "smallShopFriendly": true,
     "suggestedQty": null,
     "suggestedItems": [],
-    "aiSummary": "LAWA Promotional Items, Equipment, and Special Event Services (Commodity). Open solicitation via Los Angeles RAMP (Airports, Los Angeles World).",
+    "aiSummary": "Los Angeles World Airports is soliciting promotional items, equipment, and special event services. This contract presents opportunities for supplying custom apparel and promotional merchandise.",
     "officialUrl": "https://www.rampla.org/s/opportunity-details?id=006Ql00000pScBRIA0",
-    "source": "LA RAMP (CA)"
+    "source": "LA RAMP (CA)",
+    "aiEnriched": true
   }
 ]
