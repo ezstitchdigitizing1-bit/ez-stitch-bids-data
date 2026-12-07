@@ -1,0 +1,44 @@
+name: Daily US Embroidery Bid & Award Sync
+
+on:
+  schedule:
+    - cron: '0 11 * * *' # Runs daily at 11:00 UTC (~5:00 AM Mountain Time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-bids:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch & enrich active US bids
+        env:
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SAM_FETCH_DESCRIPTIONS: ${{ vars.SAM_FETCH_DESCRIPTIONS || 'false' }}
+        run: node fetch-bids.js
+
+      - name: Fetch recent US contract award winners (USAspending)
+        continue-on-error: true
+        run: node fetch-awards.js
+
+      - name: Commit updated JSON & outreach CSV if changed
+        run: |
+          git config user.name "ez-stitch-bot"
+          git config user.email "bot@ezstitchdigitizing.com"
+          git add bids.json awards.json awards-outreach.csv
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily US bid & award sync ($(date -u +%Y-%m-%d))"
+            git push
+          fi
