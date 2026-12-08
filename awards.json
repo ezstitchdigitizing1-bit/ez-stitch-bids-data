@@ -72,24 +72,6 @@
     "state": "KY"
   },
   {
-    "awardId": "15F06726F0001488",
-    "recipientName": "HARDWIRE LLC",
-    "amount": 24662.88,
-    "agency": "Department of Justice",
-    "description": "SHIELD",
-    "startDate": "2027-01-08",
-    "state": "MD"
-  },
-  {
-    "awardId": "15F06726F0001471",
-    "recipientName": "BETHEL INDUSTRIES INC",
-    "amount": 79365.34,
-    "agency": "Department of Justice",
-    "description": "SHIELDS",
-    "startDate": "2027-01-08",
-    "state": "NJ"
-  },
-  {
     "awardId": "15B11027F00000017",
     "recipientName": "ASPETTO INC",
     "amount": 4172.08,
@@ -232,15 +214,6 @@
     "description": "BALLISTIC HELMETS & REPLACEMENT PARTS",
     "startDate": "2026-12-09",
     "state": "CA"
-  },
-  {
-    "awardId": "15F06726F0001470",
-    "recipientName": "HARDWIRE LLC",
-    "amount": 46782,
-    "agency": "Department of Justice",
-    "description": "ULV ARMOR",
-    "startDate": "2026-12-08",
-    "state": "MD"
   },
   {
     "awardId": "15B40127F00000013",
@@ -448,5 +421,32 @@
     "description": "CLOTH,CLEANING",
     "startDate": "2026-12-01",
     "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F09BG",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 4788,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-01",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F09BE",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 9576,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-01",
+    "state": "VA"
+  },
+  {
+    "awardId": "15UMAN27F00000061",
+    "recipientName": "BLIND INDUSTRIES AND SERVICES OF MARYLAND",
+    "amount": 391499.16,
+    "agency": "Department of Justice",
+    "description": "VARIOUS PRE-CUT KITS FOR UNICOR TO SUPPLY AGAINST CUSTOMER CONTRACTS FOR NUMEROUS DLA PROGRAMS.",
+    "startDate": "2026-12-01",
+    "state": "MD"
   }
 ]
