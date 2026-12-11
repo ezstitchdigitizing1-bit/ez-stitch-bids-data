@@ -1,24 +1,5 @@
 [
   {
-    "id": "sam-5dd45f98f14f41f58f3617be2753e9d1",
-    "title": "Blanket Purchasing Agreement for Protective Force Uniforms",
-    "solicitationNumber": "7-B185-Q-00040-00",
-    "agency": "ENERGY, DEPARTMENT OF — ARGONNE NATL LAB - DOE CONTRACTOR",
-    "state": "IL",
-    "city": "Lemont",
-    "postedDate": "2026-12-04",
-    "deadline": "2026-12-10",
-    "category": "Uniforms",
-    "setAside": "Open",
-    "smallShopFriendly": true,
-    "suggestedQty": null,
-    "suggestedItems": [],
-    "aiSummary": "Argonne National Laboratory is seeking a Blanket Purchasing Agreement for protective force uniforms. This opportunity involves providing specialized uniform apparel for security personnel.",
-    "aiEnriched": true,
-    "officialUrl": "https://sam.gov/workspace/contract/opp/5dd45f98f14f41f58f3617be2753e9d1/view",
-    "source": "SAM.gov"
-  },
-  {
     "id": "sam-377057e9c4734d2ea9df65c2b9ae58ea",
     "title": "RFI Tactical Uniforms and Kneepads",
     "solicitationNumber": "M6786127RFIUNIFORMS_KNEEPADS",
@@ -110,25 +91,6 @@
     "suggestedItems": [],
     "aiSummary": "Los Angeles World Airports is requesting proposals for employee uniform program management services. This contract oversees the procurement, distribution, and management of apparel for airport staff.",
     "officialUrl": "https://www.rampla.org/s/opportunity-details?id=006Ql00000p6SNdIAM",
-    "source": "LA RAMP (CA)",
-    "aiEnriched": true
-  },
-  {
-    "id": "ca-ramp-233364",
-    "title": "LAWA Promotional Items, Equipment, and Special Event Services (Commodity)",
-    "solicitationNumber": "233364",
-    "agency": "Airports, Los Angeles World",
-    "state": "CA",
-    "city": "Los Angeles",
-    "postedDate": "2026-12-04",
-    "deadline": "2027-01-13",
-    "category": "Corporate Apparel",
-    "setAside": "Open",
-    "smallShopFriendly": true,
-    "suggestedQty": null,
-    "suggestedItems": [],
-    "aiSummary": "Los Angeles World Airports is soliciting promotional items, equipment, and special event services. This contract presents opportunities for supplying custom apparel and promotional merchandise.",
-    "officialUrl": "https://www.rampla.org/s/opportunity-details?id=006Ql00000pScBRIA0",
     "source": "LA RAMP (CA)",
     "aiEnriched": true
   }
