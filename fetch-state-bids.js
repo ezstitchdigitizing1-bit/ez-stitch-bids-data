@@ -181,12 +181,56 @@ async function fetchBatonRougeLa() {
 		});
 }
 
+async function fetchNycCityRecord() {
+	const today = new Date();
+	const todayIso = today.toISOString().slice(0, 10);
+	const maxDate = new Date(today.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+	const url = `https://data.cityofnewyork.us/resource/dg92-zbpx.json?$where=section_name='Procurement' AND due_date >= '${todayIso}T00:00:00.000' AND due_date <= '${maxDate}T23:59:59.000'&$limit=500`;
+	const rows = await fetchJson(url);
+	if (!Array.isArray(rows)) return [];
+
+	return rows
+		.filter((r) => {
+			const title = String(r.short_title || '');
+			const desc = String(r.additional_description_1 || '').replace(/<[^>]+>/g, ' ');
+			const combined = `${title} ${desc}`;
+			if (/cancel|postponed/i.test(title)) return false;
+			return INCLUDE_REGEX.test(combined) && !EXCLUDE_REGEX.test(title);
+		})
+		.map((r) => {
+			const title = String(r.short_title || '').trim();
+			const deadline = toIsoDate(r.due_date);
+			const rawDesc = String(r.additional_description_1 || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+			const urlMatch = rawDesc.match(/https?:\/\/[^\s"'<>]+/i);
+			const officialUrl = urlMatch ? urlMatch[0].replace(/[.,;)]+$/, '') : `https://a856-cityrecord.nyc.gov/RequestDetail/${r.request_id || ''}`;
+			return {
+				id: `ny-nyc-${r.request_id || Buffer.from(title).toString('hex').slice(0, 10)}`,
+				title,
+				solicitationNumber: String(r.pin || r.request_id || 'NYC-SOL'),
+				agency: `NYC — ${r.agency_name || 'Procurement'}`,
+				state: 'NY',
+				city: 'New York',
+				postedDate: toIsoDate(r.start_date) || todayIso,
+				deadline,
+				category: inferCategory(title),
+				setAside: 'Open',
+				smallShopFriendly: true,
+				suggestedQty: null,
+				suggestedItems: [],
+				aiSummary: `${title}. Published by NYC ${r.agency_name || 'Agency'}.`,
+				officialUrl,
+				source: 'NYC City Record'
+			};
+		});
+}
+
 async function fetchOpenStateBids() {
 	const sources = [
 		{ name: 'LA RAMP (CA)', fn: fetchLosAngelesRamp },
 		{ name: 'Delaware Open Bids', fn: fetchDelawareOpenBids },
 		{ name: 'Montgomery County (MD)', fn: fetchMontgomeryCountyMd },
-		{ name: 'Baton Rouge (LA)', fn: fetchBatonRougeLa }
+		{ name: 'Baton Rouge (LA)', fn: fetchBatonRougeLa },
+		{ name: 'NYC City Record (NY)', fn: fetchNycCityRecord }
 	];
 
 	const results = [];
