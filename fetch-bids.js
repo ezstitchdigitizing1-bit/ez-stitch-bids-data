@@ -34,7 +34,7 @@ const US_STATE_CODES = new Set([
 ]);
 
 // Must match wearable apparel, uniforms, embroidery, patches, hats, or decorated textiles
-const INCLUDE_REGEX = /\b(embroider\w*|uniforms?|patches|patch|insignia|monogram\w*|polo shirts?|polos|baseball caps?|caps|hats|jackets|parkas|coats|vests|apparel|clothing|garments?|shirts?|t-shirts?|hoodies?|fleece|sweatshirts?|screen print\w*|badges|crests|name tapes?|scrubs|coveralls|workwear|jerseys?|beanies?|visors?|outerwear|trousers|dress shirts?)\b/i;
+const INCLUDE_REGEX = /\b(embroider\w*|uniforms?|patches|patch|insignia|monogram\w*|polo shirts?|polos|baseball caps?|caps|hats|jackets|parkas|coats|vests|apparel|clothing|garments?|shirts?|t-shirts?|hoodies?|fleece|sweatshirts?|screen print\w*|badges|crests|name tapes?|scrubs|coveralls|workwear|jerseys?|beanies?|visors?|outerwear|trousers|dress shirts?|promotional items?|promotional apparel)\b/i;
 
 // Exclude common federal false positives matching "uniform" or NAICS 314999/315210
 const EXCLUDE_REGEX = /\b(uniform formulary|formulary|pharmacy|conveyors?|uniform rental|launder\w*|laundry|dry clean\w*|extinguisher|parachute|smoke block|curtain|bracket assembly|burial flags?|software|cybersecurity|uniform resource|it support|janitorial|custodial|hvac|elevator|roofing|asphalt|concrete|medical device|laboratory|ammunition|aircraft engine|kneepads? only|ropes?|cord,elastic)\b/i;
@@ -214,12 +214,16 @@ async function main() {
 			limit: 500
 		};
 
-		// 4 fast, high-signal calls/day — avoids slow NAICS timeouts and leaves room for re-runs under 10/day cap
+		// 8 fast, high-signal calls/day — stays under the 10/day public key cap while doubling apparel coverage
 		const queries = [
 			{ ...common, title: 'uniform' },
 			{ ...common, title: 'apparel' },
 			{ ...common, title: 'embroidery' },
-			{ ...common, title: 'patches' }
+			{ ...common, title: 'patches' },
+			{ ...common, title: 'shirts' },
+			{ ...common, title: 'jackets' },
+			{ ...common, title: 'hats' },
+			{ ...common, title: 'insignia' }
 		];
 
 		for (const q of queries) {
