@@ -198,6 +198,33 @@
     "state": "VA"
   },
   {
+    "awardId": "89233127FNA400838",
+    "recipientName": "ATLANTIC DIVING SUPPLY, INC.",
+    "amount": 59811.8,
+    "agency": "Department of Energy",
+    "description": "BASE 5-YEAR IDIQ FOR THE ROUTINE AND STANDARD ACQUISITION OF PERSONAL PROTECTIVE EQUIPMENT, AND TACTICAL SUPPLIES FOR THE OFFICE OF SECURE TRANSPORTATION (OST) FEDERAL AGENTS, VIA A SECURE ON-LINE ORDERING PLATFORM ACCESSIBLE VIA THE WORLD WIDE WEB/E",
+    "startDate": "2026-12-11",
+    "state": "VA"
+  },
+  {
+    "awardId": "2099CE27F00008",
+    "recipientName": "GOLDBELT SECURITY LLC",
+    "amount": 131074.19,
+    "agency": "Department of the Treasury",
+    "description": "VELOCITY BODY ARMOR - BPA CALL #2",
+    "startDate": "2026-12-11",
+    "state": "AK"
+  },
+  {
+    "awardId": "15B50827F00000055",
+    "recipientName": "FEDERAL PRISON INDUSTRIES, INC",
+    "amount": 158625,
+    "agency": "Department of Justice",
+    "description": "INMATE CLOTHING UNICOR",
+    "startDate": "2026-12-11",
+    "state": "AR"
+  },
+  {
     "awardId": "47QFNA27F0013",
     "recipientName": "ATLANTIC DIVING SUPPLY, INC.",
     "amount": 139785.52,
@@ -417,33 +444,6 @@
     "awardId": "47QSWA27F0AQJ",
     "recipientName": "BARNES SUPPLY CO, INC",
     "amount": 191.52,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-08",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0APT",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 629.7,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-08",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AK5",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 314.85,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-08",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AJB",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 957.6,
     "agency": "General Services Administration",
     "description": "CLOTH,CLEANING",
     "startDate": "2026-12-08",
