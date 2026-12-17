@@ -189,6 +189,60 @@
     "state": "NH"
   },
   {
+    "awardId": "70CMSW27P00000012",
+    "recipientName": "LIONHEART ALLIANCE, LLC",
+    "amount": 48537.36,
+    "agency": "Department of Homeland Security",
+    "description": "THIS AWARD PROVIDES ARMOR PANELS TO SUPPORT ARMED AGENTS AND ICE- OFFICE OF FIREARMS AND TRAINING PROGRAMS.",
+    "startDate": "2026-12-15",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0BPJ",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 95.76,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-14",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0BN0",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 95.76,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-14",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0BMT",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 335.16,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-14",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0BMS",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 188.91,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-14",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0BLF",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 383.04,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-14",
+    "state": "VA"
+  },
+  {
     "awardId": "15B10627P00000049",
     "recipientName": "FEDERAL PRISON INDUSTRIES, INC",
     "amount": 21279,
@@ -223,6 +277,15 @@
     "description": "CLOTH,CLEANING",
     "startDate": "2026-12-12",
     "state": "VA"
+  },
+  {
+    "awardId": "15B50827F00000056",
+    "recipientName": "FEDERAL PRISON INDUSTRIES, INC",
+    "amount": 11655,
+    "agency": "Department of Justice",
+    "description": "BLANKETS FROM UNICOR",
+    "startDate": "2026-12-11",
+    "state": "AR"
   },
   {
     "awardId": "47QSWA27F0BEC",
@@ -385,68 +448,5 @@
     "description": "FY27 C1 UNICOR INMATE CLOTHING DEC26 15BFA025A00000039",
     "startDate": "2026-12-10",
     "state": "DC"
-  },
-  {
-    "awardId": "47QFNA27F0012",
-    "recipientName": "ATLANTIC DIVING SUPPLY, INC.",
-    "amount": 54069.29,
-    "agency": "General Services Administration",
-    "description": "PMPI MARSOC BAV",
-    "startDate": "2026-12-10",
-    "state": "KY"
-  },
-  {
-    "awardId": "47QSWA27F0B04",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 251.88,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AZH",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 47.88,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AYD",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 95.76,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AWV",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 629.7,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AW0",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 383.04,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0AVZ",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 314.85,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-09",
-    "state": "VA"
   }
 ]
