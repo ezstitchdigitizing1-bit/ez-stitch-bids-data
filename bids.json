@@ -1,24 +1,5 @@
 [
   {
-    "id": "sam-be35cedcec794f859d96c56575424a39",
-    "title": "Uniform Tire Quality Grading (UTQG)BASE COURSE WEAR RATE (BCWR) TREADWEAR TESTING",
-    "solicitationNumber": "693JJ927RQ000076",
-    "agency": "NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION — 693JJ9 NHTSA OFFICE OF ACQUISTION",
-    "state": "TX",
-    "city": "San Angelo",
-    "postedDate": "2026-12-07",
-    "deadline": "2026-12-19",
-    "category": "Uniforms",
-    "setAside": "Open",
-    "smallShopFriendly": false,
-    "suggestedQty": null,
-    "suggestedItems": [],
-    "aiSummary": "Uniform Tire Quality Grading (UTQG)BASE COURSE WEAR RATE (BCWR) TREADWEAR TESTING. Published by NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION — 693JJ9 NHTSA OFFICE OF ACQUISTION (San Angelo, TX).",
-    "aiEnriched": false,
-    "officialUrl": "https://sam.gov/workspace/contract/opp/be35cedcec794f859d96c56575424a39/view",
-    "source": "SAM.gov"
-  },
-  {
     "id": "sam-ddb8182c67b94e3aa145fabaf6139fe8",
     "title": "MC Sweatpants and Sweatshirts",
     "solicitationNumber": "SPE1C127",
@@ -57,22 +38,22 @@
     "aiEnriched": true
   },
   {
-    "id": "sam-480616195d9b46289d475d7b7ad831dd",
+    "id": "sam-23cab72387ce4269a825ce484f8e2e06",
     "title": "USAFA Mitchell Hall Uniforms BPA Solicitation",
     "solicitationNumber": "FA700027Q0011",
     "agency": "AIR FORCE ACADEMY — FA7000  10 CONS LGC",
     "state": "CO",
     "city": "USAF Academy",
-    "postedDate": "2026-12-16",
+    "postedDate": "2026-12-17",
     "deadline": "2027-01-08",
     "category": "Uniforms",
     "setAside": "Small Business Set Aside - Total",
     "smallShopFriendly": true,
     "suggestedQty": null,
     "suggestedItems": [],
-    "aiSummary": "The Air Force Academy is soliciting a Blanket Purchase Agreement (BPA) for Mitchell Hall uniform requirements. This opportunity is set aside for small businesses.",
+    "aiSummary": "The Air Force Academy is soliciting a Blanket Purchase Agreement for uniforms at Mitchell Hall. This procurement represents a small business set-aside opportunity for apparel and uniform suppliers.",
     "aiEnriched": true,
-    "officialUrl": "https://sam.gov/workspace/contract/opp/480616195d9b46289d475d7b7ad831dd/view",
+    "officialUrl": "https://sam.gov/workspace/contract/opp/23cab72387ce4269a825ce484f8e2e06/view",
     "source": "SAM.gov"
   }
 ]
