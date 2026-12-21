@@ -55,5 +55,24 @@
     "aiEnriched": true,
     "officialUrl": "https://sam.gov/workspace/contract/opp/59da950eb7914f6eb957b228f6b69a43/view",
     "source": "SAM.gov"
+  },
+  {
+    "id": "state-74e08599fcc3",
+    "title": "UNIFORMS FOR VARIOUS DEPARTMENTS",
+    "solicitationNumber": "186094",
+    "agency": "Ocean County",
+    "state": "NJ",
+    "city": "",
+    "postedDate": "2026-12-21",
+    "deadline": "",
+    "category": "Uniforms",
+    "setAside": "Open",
+    "smallShopFriendly": true,
+    "suggestedQty": null,
+    "suggestedItems": [],
+    "aiSummary": "Ocean County is soliciting bids for uniforms across various departments including Consumer Affairs and Security. Interested vendors can review project details and submit bids through the OpenGov portal.",
+    "aiEnriched": true,
+    "officialUrl": "https://procurement.opengov.com/portal/oceancounty/projects/186094/contracts",
+    "source": "Google Alert"
   }
 ]
