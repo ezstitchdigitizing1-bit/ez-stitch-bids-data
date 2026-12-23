@@ -216,6 +216,15 @@
     "state": "KY"
   },
   {
+    "awardId": "47QSWA27F0D2J",
+    "recipientName": "TACTICAL & SURVIVAL SPECIALTIES, LLC",
+    "amount": 7772.32,
+    "agency": "General Services Administration",
+    "description": "SMALL ARMS - ARMORERS TOOL KIT",
+    "startDate": "2026-12-21",
+    "state": "VA"
+  },
+  {
     "awardId": "47QFNA27F0025",
     "recipientName": "ATLANTIC DIVING SUPPLY, INC.",
     "amount": 778473.14,
@@ -232,6 +241,15 @@
     "description": "FY27 MATTRESS ORDER",
     "startDate": "2026-12-21",
     "state": "KY"
+  },
+  {
+    "awardId": "47QSWA27F0CZ8",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 239.4,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-20",
+    "state": "VA"
   },
   {
     "awardId": "47QSWA27F0CUX",
@@ -430,23 +448,5 @@
     "description": "FCI BASTROP BOOTS FOR INMATE POPULATION FY27",
     "startDate": "2026-12-17",
     "state": "TX"
-  },
-  {
-    "awardId": "47QSSC27F2T6J",
-    "recipientName": "ENVISION XPRESS INC",
-    "amount": 232.56,
-    "agency": "General Services Administration",
-    "description": "KCS10165 MOUSE PAD WITH WRIST REST MEMORY FOAM  NON-SKID 8-3/4 X 10-3/4 X 1-1/4 SLATE",
-    "startDate": "2026-12-17",
-    "state": "KS"
-  },
-  {
-    "awardId": "15B11927F00000023",
-    "recipientName": "FEDERAL PRISON INDUSTRIES, INC",
-    "amount": 128792.5,
-    "agency": "Department of Justice",
-    "description": "INMATE CLOTHING ORDER BPA#15BFA025A00000039 FIELD NOTICE #002 'EO 14398'",
-    "startDate": "2026-12-17",
-    "state": "KY"
   }
 ]
