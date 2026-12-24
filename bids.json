@@ -51,8 +51,8 @@
     "smallShopFriendly": true,
     "suggestedQty": null,
     "suggestedItems": [],
-    "aiSummary": "USAFA Mitchell Hall Uniforms BPA Solicitation. Published by AIR FORCE ACADEMY — FA7000  10 CONS LGC (USAF Academy, CO).",
-    "aiEnriched": false,
+    "aiSummary": "The Air Force Academy is soliciting a Blanket Purchase Agreement for uniforms at Mitchell Hall. This opportunity is set aside exclusively for small businesses.",
+    "aiEnriched": true,
     "officialUrl": "https://sam.gov/workspace/contract/opp/a654a7cd80784e4ebfab3f51b47a8e41/view",
     "source": "SAM.gov"
   },
