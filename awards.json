@@ -252,6 +252,132 @@
     "state": "KY"
   },
   {
+    "awardId": "47QSWA27F0DLX",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 766.08,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DKS",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 478.8,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DK7",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 314.85,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DK3",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 755.64,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DK0",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 503.76,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DJW",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 95.76,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DJU",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 813.96,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DJT",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 813.96,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DHK",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 287.28,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DFQ",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 478.8,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DEB",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 287.28,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DE8",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 718.2,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSWA27F0DD3",
+    "recipientName": "BARNES SUPPLY CO, INC",
+    "amount": 239.4,
+    "agency": "General Services Administration",
+    "description": "CLOTH,CLEANING",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
+    "awardId": "47QSSC27F302A",
+    "recipientName": "JTF BUSINESS SYSTEMS CORPORATION",
+    "amount": 1430,
+    "agency": "General Services Administration",
+    "description": "HP COLOR LASERJET ENTERPRISE MFP 5800ZF",
+    "startDate": "2026-12-23",
+    "state": "VA"
+  },
+  {
     "awardId": "70US0927F3OTH3220",
     "recipientName": "GOLDBELT GLOBAL LLC",
     "amount": 75415.36,
@@ -322,131 +448,5 @@
     "description": "CLOTH,CLEANING",
     "startDate": "2026-12-22",
     "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D8P",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 1259.4,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D8N",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 287.28,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D8C",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 503.76,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D8B",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 47.88,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D89",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 95.76,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D88",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 95.76,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D87",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 478.8,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D7W",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 478.8,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D52",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 314.85,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "47QSWA27F0D43",
-    "recipientName": "BARNES SUPPLY CO, INC",
-    "amount": 95.76,
-    "agency": "General Services Administration",
-    "description": "CLOTH,CLEANING",
-    "startDate": "2026-12-22",
-    "state": "VA"
-  },
-  {
-    "awardId": "70FBR327F00000002",
-    "recipientName": "JTF BUSINESS SYSTEMS CORPORATION",
-    "amount": 1200,
-    "agency": "Department of Homeland Security",
-    "description": "COPIER LEASING SERVICES FOR FEMA'S REGION 3 PA-DTO SITE.",
-    "startDate": "2026-12-22",
-    "state": "PA"
-  },
-  {
-    "awardId": "47QSWA27F0D9J",
-    "recipientName": "DARBONNIER TACTICAL SUPPLY LLC",
-    "amount": 1298,
-    "agency": "General Services Administration",
-    "description": "FRONTDRAW BATON HOLDER-FRICTION LOCK 360",
-    "startDate": "2026-12-22",
-    "state": "WA"
-  },
-  {
-    "awardId": "15DDTR27F00000026",
-    "recipientName": "PREDICTIVE BALLISTICS LLC",
-    "amount": 267410,
-    "agency": "Department of Justice",
-    "description": "TITLE: FY2027_OAK VESTS (PB)_DECEMBER 2026 REQUESTOR: TISHA L THOMPSON AFT#: 2027-TR-0054 REF AWARD/BPA: 15F06725D0001097 DELIVERY DATE: 03/05/2027",
-    "startDate": "2026-12-22",
-    "state": "CA"
-  },
-  {
-    "awardId": "15B50827F00000060",
-    "recipientName": "FEDERAL PRISON INDUSTRIES, INC",
-    "amount": 1506,
-    "agency": "Department of Justice",
-    "description": "INMATE EYEGLASSES-FY27-DECEMBER 1-31, 2026.",
-    "startDate": "2026-12-22",
-    "state": "AR"
   }
 ]
